@@ -1,0 +1,46 @@
+{
+  "all_leads": {
+    "forecast": {
+      "n": 335,
+      "correct": 318,
+      "accuracy": 0.9492537313432836,
+      "dry_hits": 33,
+      "dry_misses": 11,
+      "false_dry_alarms": 6,
+      "correct_normal": 285,
+      "mae": 0.025995726251524447
+    },
+    "persistence": {
+      "n": 335,
+      "correct": 315,
+      "accuracy": 0.9402985074626866,
+      "dry_hits": 26,
+      "dry_misses": 18,
+      "false_dry_alarms": 2,
+      "correct_normal": 289,
+      "mae": 0.024201119402985072
+    }
+  },
+  "day_14": {
+    "forecast": {
+      "n": 24,
+      "correct": 21,
+      "accuracy": 0.875,
+      "dry_hits": 0,
+      "dry_misses": 2,
+      "false_dry_alarms": 1,
+      "correct_normal": 21,
+      "mae": 0.03668291181619602
+    },
+    "persistence": {
+      "n": 24,
+      "correct": 22,
+      "accuracy": 0.9166666666666666,
+      "dry_hits": 1,
+      "dry_misses": 1,
+      "false_dry_alarms": 1,
+      "correct_normal": 21,
+      "mae": 0.03351041666666666
+    }
+  }
+}

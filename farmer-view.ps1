@@ -37,6 +37,7 @@ try {
         Write-Host '  15 See the forest fire danger forecast'
         Write-Host '  16 See the coastal water temperature forecast'
         Write-Host '  17 See the combined drought forecast'
+        Write-Host '  18 See the experimental field water-stress outlook'
         Write-Host '  Q  Close this window'
         Write-Host ''
         $choice = Read-Host 'Your choice'
@@ -82,7 +83,26 @@ try {
             '15' { . (Join-Path $PSScriptRoot 'fire-danger-view.ps1') }
             '16' { . (Join-Path $PSScriptRoot 'water-temp-view.ps1') }
             '17' { . (Join-Path $PSScriptRoot 'drought-view.ps1') }
-            default { Write-Host 'Please choose a number from 1 to 17, or Q.' }
+            '18' {
+                $outlookPath = Join-Path $PSScriptRoot 'outputs\farm-water-stress\latest.json'
+                if (Test-Path -LiteralPath $outlookPath) {
+                    try {
+                        $outlook = Get-Content -LiteralPath $outlookPath -Raw | ConvertFrom-Json -ErrorAction Stop
+                        Write-Host ("Field {0} | {1} | Issued {2} | {3} scenarios" -f $outlook.field_id, $outlook.crop, $outlook.issue_date, $outlook.scenario_count)
+                        Write-Host 'Experimental outlook. Scenario agreement has not been calibrated.'
+                        $outlook.daily | Select-Object date,
+                            @{Name='Stress scenario share'; Expression={ '{0:P0}' -f $_.stress_scenario_fraction }},
+                            @{Name='Available soil water'; Expression={ '{0:P0}' -f $_.plant_available_water_fraction.mean }},
+                            @{Name='Crop deficit (mm)'; Expression={ '{0:N1}' -f $_.crop_water_deficit_mm.mean }} |
+                            Format-Table -AutoSize | Out-Host
+                    } catch {
+                        Write-Host 'The field outlook could not be read. See FARM-WATER-STRESS.md.'
+                    }
+                } else {
+                    Write-Host 'There is no field outlook yet. See FARM-WATER-STRESS.md for the field inputs and forecast command.'
+                }
+            }
+            default { Write-Host 'Please choose a number from 1 to 18, or Q.' }
         }
         Write-Host ''
         Read-Host 'Press Enter to return to the main screen' | Out-Null

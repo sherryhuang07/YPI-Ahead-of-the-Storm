@@ -13,6 +13,10 @@ Double-click **Open Farm App.cmd**. It rebuilds the pages from the newest sealed
 
 The app always shows the best tested version of each forecast. Streams and groundwater use the rain-aware **v3** models (below), because they passed their adoption test.
 
+## Experimental field water stress
+
+The separate 14-day field model estimates crop water stress from field soil and crop inputs, starting soil moisture, weather and irrigation scenarios. Generate an outlook with the [field model instructions](FARM-WATER-STRESS.md), then open it in the PowerShell Farmer View under option 18.
+
 ## How the forecasts are tested
 
 - **Sealed daily forecasts.** `daily-forecasts.ps1` runs twice a day through Windows Task Scheduler (night part 12:05 AM, morning part 6:30 AM Eastern; a sleeping laptop runs them when it wakes). Each forecast is written to a sealed ledger and can never be changed or backdated. See `PROSPECTIVE-FORECASTS.md`.

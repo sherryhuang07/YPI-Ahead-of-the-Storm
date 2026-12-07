@@ -1,0 +1,17 @@
+{
+  "train_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "field_capacity": 0.28461249999999993,
+  "wilting_point": 0.04418575,
+  "et_multiplier": 0.45,
+  "dry_threshold": 0.16864999999999994,
+  "training_cases": 74,
+  "training_mae": 0.025396451902694836
+}
